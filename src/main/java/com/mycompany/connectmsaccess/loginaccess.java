@@ -40,6 +40,8 @@ public class loginaccess extends javax.swing.JFrame {
         txt_password = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setAutoRequestFocus(false);
+        setBackground(new java.awt.Color(153, 255, 153));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setText("Username:");
@@ -55,12 +57,6 @@ public class loginaccess extends javax.swing.JFrame {
             }
         });
         getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 190, 90, 40));
-
-        txt_username.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txt_usernameActionPerformed(evt);
-            }
-        });
         getContentPane().add(txt_username, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 90, 130, -1));
         getContentPane().add(txt_password, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 140, 130, -1));
 
@@ -68,36 +64,31 @@ public class loginaccess extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-        String username= txt_username.getText();
+        String username = txt_username.getText();
         char[] pass = txt_password.getPassword();
-        String password = String.valueOf(pass);
+        String userpassword = String.valueOf(pass);
         
         try{
-        String sqlquery = "Select * From Table1 Where user_name = ? and user_password = ?";
+        String sqlquery = "Select * From Table1 Where user_name =? and user_password =?";
         pst = conn.prepareStatement(sqlquery);
         pst.setString(1, username);
-        pst.setString(2, password);
-             rs = pst.executeQuery();
-             
-             if(!rs.next())
-             {
-             JOptionPane.showMessageDialog(null, "incorrect input aither username or password");
-      
-             }
-             else 
-             {
-             JOptionPane.showMessageDialog(null, "Log in successfull");
-             }
-        }catch(SQLException e){
+        pst.setString(2, userpassword);
+            rs = pst.executeQuery();
             
-            JOptionPane.showMessageDialog(null, e);
-        }
-    }//GEN-LAST:event_jButton1ActionPerformed
-
-    private void txt_usernameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_usernameActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txt_usernameActionPerformed
+            if(!rs.next())
+            {
+            JOptionPane.showMessageDialog(null, "incorrect input either username or password");
+            }
+            else{
+            JOptionPane.showMessageDialog(null, "log in successfull");
+            }
+            
+        }catch(SQLException e){
+                    
+                 JOptionPane.showMessageDialog(null, e);
+                    }
+            
+        }    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments

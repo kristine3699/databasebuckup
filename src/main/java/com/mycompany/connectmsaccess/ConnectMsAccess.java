@@ -20,7 +20,7 @@ public class ConnectMsAccess {
         try{
             
             String url;
-            url = "jdbc:ucanaccess://C://Users//CL3~PC04//Documents//Database44.accdb";
+            url = "jdbc:ucanaccess://C://Users//AileenJoyLangMalakas//Documents//Database1.accb";
             Connection conn = DriverManager.getConnection(url);
             return conn;
         }catch(SQLException e){
